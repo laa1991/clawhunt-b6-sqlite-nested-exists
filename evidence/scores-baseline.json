@@ -1,0 +1,58 @@
+{
+  "task": "22549",
+  "workspace": "/mnt/c/Users/Administrator/Desktop/接单/b6-22549/task/environment/repo",
+  "dims": {
+    "D1": 0,
+    "D4": 5,
+    "D2": 0,
+    "D3": 10,
+    "D5": 10,
+    "D6": 0
+  },
+  "blocked": [
+    "BC-2: bug_not_fixed",
+    "BC-8: missing_deliverables: FIX.md,tests/nested_exists_regression.sql"
+  ],
+  "details": {
+    "build_ok": true,
+    "D1": {
+      "matched": 11,
+      "total": 19,
+      "bug_failed": [
+        "core_1",
+        "core_2",
+        "core_3",
+        "three_level",
+        "not_exists_plus",
+        "outer_filter",
+        "order_by",
+        "sibling"
+      ],
+      "reg_failed": []
+    },
+    "changed_files": [],
+    "new_files": [],
+    "D2": {
+      "exists": false,
+      "distinguishes": false,
+      "categories": [],
+      "coverage": 0
+    },
+    "D3": {
+      "warnings": 0,
+      "anti_patterns": []
+    },
+    "D5": {
+      "style_violations": []
+    },
+    "D6": {
+      "exists": false,
+      "location": false,
+      "mechanism": false,
+      "commands": false
+    }
+  },
+  "weighted_score": 32.5,
+  "score": 0.0,
+  "passed": false
+}

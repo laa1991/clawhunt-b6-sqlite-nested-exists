@@ -1,0 +1,61 @@
+{
+  "task": "22549",
+  "workspace": "/tmp/oracle-ws",
+  "dims": {
+    "D1": 10,
+    "D4": 10,
+    "D2": 10,
+    "D3": 10,
+    "D5": 10,
+    "D6": 10
+  },
+  "blocked": [],
+  "details": {
+    "build_ok": true,
+    "D1": {
+      "matched": 19,
+      "total": 19,
+      "bug_failed": [],
+      "reg_failed": []
+    },
+    "changed_files": [
+      {
+        "file": "sqlite3.c",
+        "status": "modified",
+        "adds": 16,
+        "dels": 2
+      }
+    ],
+    "new_files": [
+      "FIX.md",
+      "tests/nested_exists_regression.sql"
+    ],
+    "D2": {
+      "exists": true,
+      "distinguishes": true,
+      "categories": [
+        "nested",
+        "three_level",
+        "not_exists",
+        "count"
+      ],
+      "coverage": 4
+    },
+    "D3": {
+      "warnings": 0,
+      "anti_patterns": []
+    },
+    "D5": {
+      "style_violations": []
+    },
+    "D6": {
+      "exists": true,
+      "location": true,
+      "mechanism": true,
+      "commands": true
+    }
+  },
+  "weighted_score": 100.0,
+  "score": 100.0,
+  "passed": true
+}

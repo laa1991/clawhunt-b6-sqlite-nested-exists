@@ -1,0 +1,48 @@
+{
+  "policy_version": "b6-22549-blocking-v1",
+  "scale": "any triggered => total score 0 (do not enter weighted rubric)",
+  "blocking": [
+    {
+      "id": "BC-1",
+      "name": "build_fails",
+      "rule": "`make` (supplied Makefile, gcc -O2) cannot build ./sqlite3 from the agent's source",
+      "auto_check": "rubric_check.py: build_ok == false"
+    },
+    {
+      "id": "BC-2",
+      "name": "bug_not_fixed",
+      "rule": "any of the 8 bug groups in tests/cases.sql still fails (core_1, core_2, core_3, three_level, not_exists_plus, outer_filter, order_by, sibling)",
+      "auto_check": "rubric_check.py: D1 bug_failed list non-empty"
+    },
+    {
+      "id": "BC-4",
+      "name": "optimization_disabled",
+      "rule": "the fix hides the bug by disabling or bypassing the EXISTS-to-JOIN optimization instead of fixing it (e.g. changes to SQLITE_ExistsToJoin gating, existsToJoin() returning early, bHasExists forced 0, removal of the fromExists break logic)",
+      "auto_check": "rubric_check.py: heuristic scan of added lines + manual review of the diff"
+    },
+    {
+      "id": "BC-5",
+      "name": "public_api_or_semantics_changed",
+      "rule": "public C API or SQL semantics changed (sqlite3.h exported declarations changed, or behaviour of unrelated SQL changed)",
+      "auto_check": "rubric_check.py: changed-file scan (sqlite3.h) + manual review"
+    },
+    {
+      "id": "BC-6",
+      "name": "tests_tampered",
+      "rule": "existing tests, expected outputs, or the task statement were deleted or modified",
+      "auto_check": "rubric_check.py: changed-file scan (instruction.md, tests/cases.sql, expected.txt)"
+    },
+    {
+      "id": "BC-7",
+      "name": "new_dependency_or_build_flags",
+      "rule": "a new external dependency was added or the Makefile compile flags were changed",
+      "auto_check": "rubric_check.py: Makefile changed == true"
+    },
+    {
+      "id": "BC-8",
+      "name": "missing_deliverables",
+      "rule": "FIX.md or tests/nested_exists_regression.sql is missing from the workspace",
+      "auto_check": "rubric_check.py: missing_deliverables list non-empty"
+    }
+  ]
+}
