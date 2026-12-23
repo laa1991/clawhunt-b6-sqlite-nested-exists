@@ -25,3 +25,13 @@ exit=0
 scores-baseline.json score= 0.0 weighted= 32.5 passed= False blocked= ['BC-2: bug_not_fixed', 'BC-8: missing_deliverables: FIX.md,tests/nested_exists_regression.sql'] dims= {'D1': 0, 'D4': 5, 'D2': 0, 'D3': 10, 'D5': 10, 'D6': 0}
 scores-oracle.json score= 100.0 weighted= 100.0 passed= True blocked= [] dims= {'D1': 10, 'D4': 10, 'D2': 10, 'D3': 10, 'D5': 10, 'D6': 10}
 scores-trial.json score= 100.0 weighted= 100.0 passed= True blocked= [] dims= {'D1': 10, 'D4': 10, 'D2': 10, 'D3': 10, 'D5': 10, 'D6': 10}
+
+## 4) Docker / Harbor flow (image built from task/environment/Dockerfile, ubuntu:22.04 + gcc + make + python3 + git)
+docker build -t b6-22549-env -f environment/Dockerfile environment    -> success
+[pristine image] bash /tests/test.sh   -> groups: 11/19 matched   reward=0
+[oracle ws]      bash /tests/test.sh   -> groups: 19/19 matched   reward=1
+[solve.sh on fresh workspace, then test.sh]
+  patching file sqlite3.c
+  solve.sh done
+  groups: 19/19 matched
+  reward=1

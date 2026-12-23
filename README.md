@@ -48,6 +48,10 @@ SELECT 1234 WHERE EXISTS ( SELECT 1 FROM t2 WHERE EXISTS ( SELECT 1 FROM t3 WHER
 （`evidence/validation.txt` 是原始输出；环境 WSL Ubuntu 22.04 · gcc 11.4.0 ·
 python3 3.10.12。）
 
+Docker / Harbor 流程也实测过（`evidence/validation.txt` §4）：`docker build` 成功；
+镜像里 `bash /tests/test.sh` 对未修原版 `reward=0`、对 oracle 工作区 `reward=1`；
+`bash /solution/solve.sh && bash /tests/test.sh` → 19/19、`reward=1`。
+
 ## 怎么自己跑
 
 ```bash
